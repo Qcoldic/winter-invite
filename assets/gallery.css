@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+body,h1,h2,p,ul,fieldset{margin:0;padding:0}
+body{background:#f8f7f4;color:#232220;font:500 15px/1.45 Manrope,Arial,sans-serif}
+.collection{width:min(90%,1536px);margin:auto}
+header,footer,.mast,.choice div,.choice p{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding-block:26px;font-size:14px}
+header{border-bottom:1px solid #c8c6bf}
+footer{border-top:1px solid #c8c6bf}
+a{color:inherit;text-decoration:none}
+footer a{text-decoration:underline;text-underline-offset:5px}
+footer a:last-child{margin-left:auto}
+.mast{padding:clamp(38px,4.4vw,86px) 0}
+h1,h2{font:500 clamp(54px,6.6vw,132px)/1 Cormorant,Georgia,serif;letter-spacing:-.05em}
+h1 span{font:400 .8em Vibes,cursive;margin-inline:.1em}
+.mast p{max-width:29ch}
+fieldset{border:0;display:flex;gap:22px}
+legend{font-size:13px;color:#625f59;padding:0;margin-bottom:8px}
+label{position:relative;cursor:pointer}
+label span{display:block;padding:9px 0 8px;border-bottom:1.5px solid transparent;color:#65625c}
+input{position:absolute;opacity:0}
+input:checked+span,label:hover span{color:#14120d;border-color:currentColor}
+input:focus-visible+span,:focus-visible{outline:2px solid #b3441b;outline-offset:4px}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,86px) clamp(18px,2.4vw,50px);list-style:none;padding-bottom:8vw}
+.choice,picture,img{display:block;width:100%}
+picture{overflow:hidden;background:#e6e3dd}
+img{height:auto;aspect-ratio:1200/780;object-fit:cover}
+.choice div{margin:20px 0 7px}
+h2{font-size:clamp(28px,2.7vw,46px);letter-spacing:-.035em}
+.action{font-size:22px;font-family:Arial,sans-serif}
+.choice p{font-size:14px;color:#615d58}
+@media(min-width:1450px){.works{row-gap:64px}}
+@media(max-width:850px){.mast{align-items:flex-start;flex-direction:column;gap:26px}.works{grid-template-columns:100%}.choice div{margin-top:14px}header,footer{padding-block:20px}}
+@media(max-width:560px){
+ header,footer,.choice p{font-size:12px}
+ h1{font-size:13.6vw}
+ .mast{padding-block:26px;gap:20px}
+ fieldset{gap:20px;font-size:14px}
+ legend{margin-bottom:2px}
+ img{aspect-ratio:4/5}
+ .choice p{gap:4px;flex-wrap:wrap}
+ .works{padding-bottom:48px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .choice img,.action{transition:transform .65s cubic-bezier(.22,.62,.22,1)}
+ .choice:hover img{transform:scale(1.022)}
+ .choice:hover .action{transform:translate(3px,-3px)}
+}
