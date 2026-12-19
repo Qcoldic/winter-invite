@@ -1,0 +1,60 @@
+/* Чёрный шёлк. Полиграфия и драпировка по мотивам референсов декора. */
+.silk{--ink:#131313;--bg:#f8f7f4;--stock:#f6f5f2;--wax:#171717;--desk:#161616;--label:#f6f5f1}
+.silk .cover,.silk .opening{background:#101010 url(art/satin.webp) center/cover no-repeat}
+.silk .cover{min-height:100svh;padding:clamp(34px,6.8svh,132px) 6.25vw}
+.silk .centerpiece{
+ width:min(100%,68svh,820px);min-width:min(100%,430px);
+ display:flex;align-items:center;justify-content:center;flex-direction:column;
+ position:relative;min-height:min(86.4svh,1050px);padding:clamp(44px,6svh,98px) 20px;
+ outline:1px solid var(--ink);outline-offset:clamp(-25px,-1.7svh,-11px);
+ background:linear-gradient(120deg,#fffdfaeb,#f5f4f0e3),url(grain.svg),#faf9f7;
+ box-shadow:0 12px 42px #000b,0 1px 2px #111;
+}
+.silk .label{
+ font:600 clamp(11px,1.42svh,18px)/1.5 var(--sans);
+ letter-spacing:.14em;
+}
+.silk .centerpiece>.bow{margin:clamp(21px,4.2svh,74px) 0 clamp(22px,4.2svh,74px);width:clamp(70px,12.5svh,147px);height:auto}
+.silk .rackets{width:clamp(84px,13.8svh,165px);margin:clamp(20px,3.8svh,60px) auto}
+.silk h1{font:400 clamp(46px,min(7.5svh,8vw),105px)/1.13 var(--display);letter-spacing:.025em}
+.silk h1 span{display:block}
+.silk h1 span:not(.and){text-transform:uppercase}
+.silk .and{font:400 .78em/1.26 var(--script);margin:.04em 0 .11em}
+.silk .date{font:400 clamp(20px,3.15svh,36px)/1.4 var(--display);margin-top:clamp(22px,5svh,94px)}
+.silk .where{font:500 clamp(20px,2.7svh,34px)/1.5 var(--serif);margin-top:5px}
+.silk-story{padding:var(--space) var(--pad) calc(var(--space)*.9);max-width:1700px;margin:auto}
+.silk .intro{text-align:center;margin:auto auto var(--space);max-width:min(100%,780px)}
+.silk .intro .monogram{font-size:clamp(70px,6.8vw,130px);margin-bottom:20px}
+.silk h2{font:400 clamp(30px,3.5vw,67px)/1.25 var(--display);letter-spacing:-.03em}
+.silk .intro p{font-size:clamp(25px,2.15vw,45px);text-wrap:balance}
+.silk .plan{display:grid;grid-template-columns:37% 1fr;border-top:1px solid;padding-block:38px 0}
+.silk .schedule{margin:0}
+.silk .schedule>div:first-child{padding-top:0;border-top:none}
+.silk .schedule dt{font:400 clamp(21px,1.8vw,32px)/1.4 var(--display)}
+.silk-band{background:#0d0d0e url(art/satin.webp) center/cover;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:var(--space) var(--pad);text-align:center;text-shadow:0 1px 7px #000}
+.silk-band h2{margin-bottom:22px;font:500 clamp(30px,2.8vw,58px)/1 var(--serif);letter-spacing:0}
+.silk-band .dress p{font:400 clamp(51px,5.75vw,94px)/1.22 var(--script)}
+.silk-band .menu p{margin:auto}
+.silk footer p+p{font:400 clamp(26px,3.6vw,78px)/1.4 var(--display);letter-spacing:-.04em}
+.silk .envelope .insert{color:#121212;background:#faf9f6;outline-color:#111}
+.silk .seal{color:white}
+@media(max-width:820px){
+ .silk .centerpiece{min-height:min(76svh,136vw);width:min(100%,61svh);min-width:0}
+ .silk h1{font-size:clamp(36px,min(12.7vw,7.6svh),72px)}
+ .silk .label{font-size:clamp(9px,2.6vw,13px);letter-spacing:.115em}
+ .silk .centerpiece>.bow{width:min(21vw,11svh);margin-block:min(7vw,4svh)}
+ .silk .rackets{width:min(26vw,12svh);margin-block:min(6vw,3.2svh)}
+ .silk .cover,.silk .opening{background-size:140% 100%}
+ .silk .date{font-size:clamp(19px,min(5.5vw,3.25svh),29px);margin-top:4.7svh}
+ .silk .where{font-size:clamp(19px,min(5.15vw,3.1svh),32px)}
+ .silk .plan{grid-template-columns:100%;gap:38px}
+ .silk-band{grid-template-columns:100%;gap:45px;padding-block:85px}
+ .silk .intro h2+p{margin-top:20px}
+ .silk footer p+p{font-size:7vw}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .silk .centerpiece{width:min(100%,410px);min-width:0}
+ .silk .centerpiece>.bow{width:63px;margin-block:18px}
+ .silk h1{font-size:38px}
+ .silk .date{margin-top:20px}
+}
