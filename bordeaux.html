@@ -318,6 +318,39 @@ body{--paper-bg:#faf5eb;--trim:#72282188;--edge:clamp(11px,2.1svh,25px)}
 @keyframes showType{from{opacity:0;translate:0 9px}to{translate:0 0}}
 @media print{.sealed{height:auto;overflow:visible}.cover[hidden]{display:grid!important}}
 </style>
+<style>.rsvp .answer{max-width:575px;padding:clamp(54px,8vw,82px) clamp(24px,6.6vw,62px) 48px;outline-offset:-10px}
+.rsvp .invitation{max-width:17em;margin:10px auto 0;font-size:clamp(19px,2vw,24px)}
+#guest-form{margin:28px auto 0;text-align:left;font:500 clamp(14px,1.3vw,16px)/1.45 var(--font);--line:#6e443759;--faint:#5e0e1e0a;--fill:#fffcf880;--mark:var(--merlot)}
+.badminton #guest-form{--line:#28201755;--faint:#2b1d0d0a}
+.mono #guest-form{--line:#ffffff67;--faint:#ffffff14;--fill:#121212a8;--mark:white}
+#guest-form fieldset{margin:0;border:0;padding:0;min-width:0}
+#guest-form>fieldset,.field{display:block;margin-top:22px}
+#guest-form legend{padding:0;margin:0 0 9px;width:100%}
+#guest-form .field input{display:block;width:100%;margin-top:8px;min-height:48px;font-size:16px;border:1px solid var(--line);background:var(--fill);padding:10px 12px}
+#guest-form .field small{display:block;font:400 12px/1.5 var(--font);opacity:.84;margin-top:7px}
+#guest-form input::placeholder{color:inherit;opacity:.62;font-size:14px}
+#guest-form .option{display:flex;align-items:center;gap:12px;padding:10px 13px;border:1px solid var(--line);min-height:46px;cursor:pointer;background:var(--fill);font-weight:400}
+#guest-form .option+.option{margin-top:8px}
+#guest-form .parking{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#guest-form .parking .option{margin:0}
+#guest-form input[type=radio]{appearance:none;display:inline-block;background:transparent;width:17px;height:17px;margin:0;flex:none;border:1px solid var(--mark);border-radius:50%;cursor:pointer}
+#guest-form input[type=radio]:checked{background:radial-gradient(circle,var(--mark) 0 44%,transparent 48%)}
+#guest-form .option:has(:checked){background:var(--faint);border-color:var(--mark)}
+#guest-form input:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+#guest-form [role=alert]{margin-top:18px;font-size:14px;line-height:1.55;border-left:2px solid;padding-left:10px}
+.rsvp .button{width:100%;gap:0;min-height:50px;margin-top:26px;padding-inline:10px}
+#guest-form button:disabled{opacity:.62;cursor:not-allowed}
+#rsvp-state{font-size:14px;line-height:1.55;border-block:1px solid currentColor;padding:13px 0;margin-top:18px}
+#rsvp-state button{min-height:38px;text-decoration:underline;text-underline-offset:4px}
+#rsvp-success{font:500 22px/1.4 var(--serif);margin:24px auto 0}
+#rsvp-success h3{margin:0 0 12px;font:500 32px/1.2 var(--serif)}
+#rsvp-success:focus{outline:none}
+.rsvp .sr{position:absolute;width:1px!important;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mono .rsvp .answer{background:#0b0b0bc9;padding-inline:clamp(20px,5vw,36px)}
+.mono .rsvp .plume{opacity:.28;pointer-events:none}
+@media(max-width:370px){.rsvp .answer{padding-inline:21px}.rsvp .button{font-size:11px}}
+@media(forced-colors:active){#guest-form input[type=radio]{appearance:auto}}
+</style>
 </head>
 <body>
 <header id="start" class="silk cover">
@@ -391,7 +424,47 @@ body{--paper-bg:#faf5eb;--trim:#72282188;--edge:clamp(11px,2.1svh,25px)}
   <section class="silk rsvp" id="rsvp">
     <div class="answer">
       <h2 class="script">Анкета гостя</h2>
-      <p class="invitation">Дайте нам знать, сможете ли вы быть с нами. Пожалуйста, заполните отдельную анкету для каждого гостя.</p><a class="button" rel="noopener noreferrer" target="_blank" href="https://forms.yandex.ru/u/6b2943a94a052df99db4586d/">Заполнить анкету <span aria-hidden="true">↗</span></a>
+      <p class="invitation" id="rsvp-note">Пожалуйста, заполните отдельную анкету для каждого гостя.</p>
+<div id="rsvp-state" role="status" hidden>
+  <p>Проверяем доступность анкеты…</p>
+  <button type="button" hidden>Проверить ещё раз</button>
+</div>
+<form id="guest-form" action="https://astreya-admin.tailung.ru/anton-elena/rsvp" method="post" aria-describedby="rsvp-note">
+  <label class="field">Ваше имя и фамилия
+    <input type="text" name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*">
+  </label>
+  <fieldset>
+    <legend>Сможете ли вы прийти на свадьбу?</legend>
+    <label class="option"><input type="radio" name="attendance" value="yes" required>Да, буду</label>
+    <label class="option"><input type="radio" name="attendance" value="no" required>К сожалению, не смогу</label>
+  </fieldset>
+  <fieldset id="details">
+    <legend class="sr">Пожелания гостя</legend>
+    <fieldset>
+      <legend>Нужна ли вам парковка?</legend>
+      <div class="parking">
+        <label class="option"><input type="radio" name="parking" value="yes" required>Да</label>
+        <label class="option"><input type="radio" name="parking" value="no" required>Нет</label>
+      </div>
+    </fieldset>
+    <label class="field">Какие напитки вы предпочитаете?
+      <input type="text" name="drinks" maxlength="240" autocomplete="off" placeholder="По желанию">
+    </label>
+    <label class="field">Что вы хотели бы на горячее?
+      <input type="text" name="hot" maxlength="240" autocomplete="off" placeholder="По желанию">
+      <small>Меню ещё уточняется. Можно оставить пожелания к блюду.</small>
+    </label>
+  </fieldset>
+  <p role="alert" hidden></p>
+  <button class="button" type="submit" disabled>Отправить ответ</button>
+  <noscript>Для отправки включите JavaScript в браузере или свяжитесь с координатором.</noscript>
+</form>
+<div id="rsvp-success" role="status" tabindex="-1" hidden>
+  <h3>Спасибо за ответ!</h3>
+  <p>Мы получили вашу анкету.<br>С любовью, Антон и Елена</p>
+  <button type="button" class="button">Заполнить ещё одну</button>
+</div>
+
     </div>
   </section>
 </main>
@@ -471,5 +544,79 @@ body{--paper-bg:#faf5eb;--trim:#72282188;--edge:clamp(11px,2.1svh,25px)}
     if (location.hash === '#start' || !location.hash) seal();
     else if (!cover.hidden) showLetter();
   });
-})();</script>
+})();
+(() => {
+  const form=document.querySelector('#guest-form');
+  if(!form)return;
+  const details=form.querySelector('#details'), note=document.querySelector('#rsvp-note');
+  const error=form.querySelector('[role=alert]'), done=document.querySelector('#rsvp-success');
+  const send=form.querySelector('button'), fields=form.elements;
+  const state=document.querySelector('#rsvp-state'), retry=state.querySelector('button');
+  let sending=false, previous='', requestId='', ready=false;
+  // Пока нет подтверждения от сервиса свадьбы, ввод не уходит с устройства.
+  async function checkService(){
+    state.hidden=false;retry.hidden=true;send.disabled=true;ready=false;
+    state.querySelector('p').textContent='Проверяем доступность анкеты…';
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),6000);
+    try{
+      const response=await fetch(new URL('./health',form.action),{cache:'no-store',credentials:'omit',
+        redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
+      if(!response.ok || (await response.json()).service!=='anton-elena-2027')throw Error('Недоступно');
+      state.hidden=true;ready=true;send.disabled=false;send.textContent='Отправить ответ';
+    }catch{
+      state.querySelector('p').textContent='Приём ответов временно закрыт. Пожалуйста, зайдите позже или свяжитесь с координатором по контактам ниже.';
+      retry.hidden=false;send.textContent='Отправка недоступна';
+    }finally{clearTimeout(timer)}
+  }
+  function adjust(){
+    details.hidden=details.disabled=fields.attendance.value!=='yes';
+  }
+  form.addEventListener('change',adjust);
+  fields.namedItem('name').addEventListener('input',e=>e.target.setCustomValidity(''));
+  adjust();
+  retry.addEventListener('click',checkService);
+  checkService();
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(sending||!ready)return;
+    const values=Object.fromEntries(new FormData(form));
+    for(const key of Object.keys(values))values[key]=values[key].trim();
+    if(!values.name || !/\p{L}/u.test(values.name)){
+      fields.namedItem('name').setCustomValidity('Укажите имя и фамилию');
+      form.reportValidity();return;
+    }
+    const snapshot=JSON.stringify(values);
+    if(snapshot!==previous){
+      requestId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+      previous=snapshot;
+    }
+    error.hidden=true;
+    sending=true;
+    form.setAttribute('aria-busy','true');
+    send.disabled=true;send.textContent='Отправляем…';
+    const controls=[...form.querySelectorAll('input')];
+    controls.forEach(x=>x.disabled=true);
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),15000);
+    try{
+      const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({...values,requestId}),redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+      if(!response.ok || (await response.json()).ok!==true)throw Error('Не получено подтверждение');
+      form.hidden=note.hidden=true;done.hidden=false;
+      done.focus({preventScroll:true});done.scrollIntoView({block:'nearest'});
+      form.reset();previous='';
+    }catch{
+      error.textContent='Не удалось подтвердить отправку. Ваши ответы остались в форме. Попробуйте ещё раз.';
+      error.hidden=false;
+    }finally{
+      clearTimeout(timer);
+      controls.forEach(x=>x.disabled=false);adjust();
+      send.disabled=sending=false;send.textContent='Отправить ответ';form.removeAttribute('aria-busy');
+    }
+  });
+  done.querySelector('button').addEventListener('click',()=>{
+    done.hidden=true;form.hidden=note.hidden=false;adjust();
+    fields.namedItem('name').focus();
+  });
+})();
+</script>
 </body></html>
